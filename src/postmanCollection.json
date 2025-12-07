@@ -1,0 +1,100 @@
+{
+  "info": {
+    "name": "LMS Tests API",
+    "_postman_id": "dfe29b11-199e-4d12-b815-9cfdd671a880",
+    "description": "Postman collection for Test Flow: Start Test → Get Question → Submit Answer",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Start Test",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/tests/start",
+          "host": ["{{baseUrl}}"],
+          "path": ["tests", "start"]
+        }
+      }
+    },
+    {
+      "name": "Get Next Question",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/tests/{{testId}}/question",
+          "host": ["{{baseUrl}}"],
+          "path": ["tests", "{{testId}}", "question"]
+        }
+      }
+    },
+    {
+      "name": "Submit Answer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"selected\": 0\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/tests/{{testId}}/questions/{{questionId}}/answer",
+          "host": ["{{baseUrl}}"],
+          "path": [
+            "tests",
+            "{{testId}}",
+            "questions",
+            "{{questionId}}",
+            "answer"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "testId",
+      "value": ""
+    },
+    {
+      "key": "questionId",
+      "value": ""
+    }
+  ]
+}
