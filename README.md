@@ -58,7 +58,12 @@ test/
 README.md
 package.json
 
+
 🔧 Setup Instructions
+ Clone the repository
+git clone https://github.com/nil-singh/lms-backend.git
+cd lms-backend
+
 1️⃣ Install dependencies
 npm install
 
